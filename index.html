@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<body style="margin:0; background:#02040a; overflow:hidden; display:flex; justify-content:center;">
+    <canvas id="d"></canvas>
+    <script>
+        const c = document.getElementById('d'); const ctx = c.getContext('2d');
+        c.width = 400; c.height = window.innerHeight;
+        let rot = 0;
+        function animate() {
+            ctx.clearRect(0,0,c.width,c.height);
+            for(let i=0; i<30; i++) {
+                let y = i * 25 + 50;
+                let x1 = Math.sin(rot + i*0.2) * 80 + 200;
+                let x2 = Math.sin(rot + i*0.2 + Math.PI) * 80 + 200;
+                ctx.strokeStyle = "rgba(0,242,254,0.2)"; ctx.beginPath(); ctx.moveTo(x1,y); ctx.lineTo(x2,y); ctx.stroke();
+                ctx.fillStyle = "#00f2fe"; ctx.beginPath(); ctx.arc(x1,y,5,0,7); ctx.fill();
+                ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x2,y,5,0,7); ctx.fill();
+            }
+            rot += 0.05; requestAnimationFrame(animate);
+        }
+        animate();
+    </script>
+</body>
+</html>
